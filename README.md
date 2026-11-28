@@ -80,5 +80,5 @@ The circuit comprises an NMOS differential input pair (`M3`, `M4`), an active PM
 ## Documentation
 
 - Detailed circuit operation and testing procedures are available in [`docs/info.md`](docs/info.md).
-- For general Tiny Tapeout analog specifications, see [://tinytapeout.com](https://://tinytapeout.com/).
+- For general Tiny Tapeout analog specifications, see (https://://tinytapeout.com/).
 
