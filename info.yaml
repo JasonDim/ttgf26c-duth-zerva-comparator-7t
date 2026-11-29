@@ -55,9 +55,9 @@ pinout:
   uio[7]: ""
 
   # Analog pins - make sure to also set "analog_pins" above, else the pins won't be connected
-  ua[0]: "vin"
+  ua[0]: "vout"
   ua[1]: "vref"
-  ua[2]: "vout"
+  ua[2]: "vin"
   ua[3]: ""
   ua[4]: ""
   ua[5]: ""
