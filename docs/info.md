@@ -7,47 +7,19 @@ You can also include images in this folder and reference them in the markdown. E
 512 kb in size, and the combined size of all images must be less than 1 MB.
 -->
 
-<!-- ## How it works
+## How it works
 
-Explain how your project works
+This project implements a full-custom 7-transistor CMOS open-loop analog voltage comparator (`comparator_7t`) designed in the SkyWater 130 nm (`SKY130A`) technology for Tiny Tapeout ($1\times 2$ analog tile).
 
-## How to test
-
-Explain how to use your project
-
-## External hardware
-
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
-## How it works -->
-
-This project implements a **7-transistor CMOS analog comparator** with an **internal self-biasing circuit**, designed in the open-source **SkyWater 130nm (`SKY130A`)** process for a **1.8 V** supply (`VDPWR` / `VGND`).
-
-### Circuit Architecture & Transistor Sizing
-The comparator consists of a single-stage NMOS differential amplifier with an active PMOS current-mirror load and a self-biased tail current source:
-
-- **Differential Input Pair (`M3`, `M4`):** Matched `nfet_01v8` transistors (`W = 1.0 µm`, `L = 0.5 µm`) driven by the non-inverting input `vin` (`ua[0]`) and the inverting reference voltage `vref` (`ua[1]`).
-- **Active Current-Mirror Load (`M1`, `M2`):** Matched `pfet_01v8` transistors (`W = 2.0 µm`, `L = 0.5 µm`) connected to `VDPWR` (`1.8 V`), converting the differential current into a single-ended output voltage at `vout` (`ua[2]`).
-- **Internal Biasing & Tail Current Source (`M5`, `M6`, `M7`):** A long-channel `pfet_01v8` transistor (`M7`, `W = 0.5 µm`, `L = 7.2 µm`) with its gate tied to `VGND` acts as an active resistor limiting the bias current into the diode-connected `nfet_01v8` (`M6`, `W = 2.0 µm`, `L = 1.0 µm`). This generates the internal bias voltage (`vbias`), which is mirrored `1:1` by `M5` (`W = 2.0 µm`, `L = 1.0 µm`) to sink the tail current to `VGND`.
-
-### Simulated Performance Summary (`SKY130A`, `1.8 V`)
-- **Optimal Rail-to-Rail Input Range:** `vref = 0.3 V` to `0.9 V`, achieving clean rail-to-rail switching (`V_OL ≈ 0 V`, `V_OH = 1.8 V`).
-- **Extended Switching Range:** Functional threshold detection up to `vref = 1.5 V` (with `V_OL` rising up to `~0.75 V` at `vref = 1.5 V` before snapping to `1.8 V`, remaining below the `0.9 V` CMOS logic threshold).
-- **Propagation Delay (`vref = 0.9 V`):** `t_PLH ≈ 5.5 ns` (low-to-high) and `t_PHL ≈ 11 ns` (high-to-low), yielding an average propagation delay of `t_P ≈ 8.2 ns`.
-
-### Pinout Summary
-- `ua[0]` (`vin`): Non-inverting analog input
-- `ua[1]` (`vref`): Inverting reference analog input
-- `ua[2]` (`vout`): Analog comparator output
+The circuit consists of an on-chip biasing branch ($M_7, M_6, M_5$) generating an internal gate bias voltage of $V_{bias} \approx 0.651\,\text{V}$ and a tail current of $\approx 3.32\,\mu\text{A}$ ($P_{DC} \approx 5.97\,\mu\text{W}$ at $1.8\,\text{V}$), driving an NMOS differential input pair ($M_3, M_4$) with a PMOS current-mirror active load ($M_1, M_2$). When the non-inverting input `vin` (`ua[2]`) exceeds the reference voltage `vref` (`ua[1]`), the output `vout` (`ua[0]`) switches rail-to-rail toward $1.8\,\text{V}$ (`VDPWR`); when `vin < vref`, `vout` discharges to $0\,\text{V}$ (`VGND`).
 
 ## How to test
 
-1. **Power Supply:** Power the Tiny Tapeout demoboard with standard `VDPWR = 1.8 V` and `VGND = 0 V`. No external bias pin is required since `vbias` is generated internally.
-2. **Reference Voltage (`ua[1]`):** Apply a constant DC reference voltage `vref` (optimally between `0.3 V` and `0.9 V`, e.g., `0.9 V`) to `ua[1]` using a DC power supply or DAC channel.
-3. **Input Signal (`ua[0]`):** Apply a low-frequency triangular wave or square wave (`0 V` to `1.8 V`, e.g., `1 kHz` – `10 kHz`) to `ua[0]` (`vin`) using a function generator. Note that on-chip testing through the Tiny Tapeout analog switch (`tt_asw_3v3`) and oscilloscope probe capacitance limits external switching speed compared to internal simulation.
-4. **Output Observation (`ua[2]`):** Connect a high-impedance oscilloscope probe (`1 MΩ` / high-Z) to `ua[2]` (`vout`) and verify that `vout` transitions cleanly between `0 V` and `1.8 V` whenever `vin` crosses `vref`.
+1. Apply the nominal $1.8\,\text{V}$ core supply ($V_{DPWR} = 1.8\,\text{V}$, $V_{GND} = 0\,\text{V}$) and select the `tt_um_zerva_comparator_7t` project on the Tiny Tapeout demoboard.
+2. Apply a fixed DC reference voltage (e.g., $V_{ref} = 0.9\,\text{V}$) to analog pin `ua[1]`.
+3. Apply a periodic input waveform (e.g., a $1\,\text{kHz}$ to $100\,\text{kHz}$ sine or triangle wave spanning $0.2\,\text{V}$ to $1.6\,\text{V}$) to analog pin `ua[2]` (`vin`).
+4. Monitor analog pin `ua[0]` (`vout`) on an oscilloscope using a high-impedance ($10\,\text{M}\Omega$), low-capacitance probe to verify rail-to-rail switching ($0\,\text{V}$ to $1.8\,\text{V}$).
 
 ## External hardware
 
-- DC power supply or Analog Discovery / DAC (to provide `vref` on `ua[1]`)
-- Function generator (to apply a ramp/triangular or pulse test signal to `vin` on `ua[0]`)
-- Two-channel digital oscilloscope with high-impedance probes (to observe `vin` on `ua[0]` and `vout` on `ua[2]`)
+DC power supply (for $V_{ref}$), function generator (for $V_{in}$), and digital oscilloscope (to observe $V_{out}$).
