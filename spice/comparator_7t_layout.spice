@@ -1,0 +1,29 @@
+* NGSPICE file created from comparator_7t.ext - technology: sky130A
+
+.subckt ok_M12 G a_50_n200# w_n37_n37# a_n50_n226#
+X0 a_50_n200# a_n50_n226# G w_n37_n37# sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.5
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_DK2W62 D S G w_n814_n150#
+X0 S G D w_n814_n150# sky130_fd_pr__pfet_01v8 ad=0.145 pd=1.58 as=0.145 ps=1.58 w=0.5 l=7.2
+.ends
+
+.subckt ok_M56 G a_100_n200# a_n100_n226# VSUBS
+X0 a_100_n200# a_n100_n226# G VSUBS sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=1
+.ends
+
+.subckt ok_M34 G a_50_n100# a_n50_n126# VSUBS
+X0 a_50_n100# a_n50_n126# G VSUBS sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.5
+.ends
+
+.subckt comparator_7t vdd vss vin vref vout
+Xok_M12_0 ok_M34_0/G vdd vdd ok_M34_0/G ok_M12
+Xok_M12_1 vout vdd vdd ok_M34_0/G ok_M12
+Xsky130_fd_pr__pfet_01v8_DK2W62_0 vdd sky130_fd_pr__pfet_01v8_DK2W62_0/S vss vdd sky130_fd_pr__pfet_01v8_DK2W62
+Xok_M56_0 vss sky130_fd_pr__pfet_01v8_DK2W62_0/S sky130_fd_pr__pfet_01v8_DK2W62_0/S
++ vss ok_M56
+Xok_M56_1 vss m1_2444_1640# sky130_fd_pr__pfet_01v8_DK2W62_0/S vss ok_M56
+Xok_M34_0 ok_M34_0/G m1_2444_1640# vin vss ok_M34
+Xok_M34_1 vout m1_2444_1640# vref vss ok_M34
+.ends
+

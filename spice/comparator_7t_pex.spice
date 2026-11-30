@@ -1,0 +1,89 @@
+* NGSPICE file created from comparator_7t.ext - technology: sky130A
+
+.subckt ok_M12 G a_50_n200# w_n37_n37# a_n50_n226# VSUBS
+X0 a_50_n200# a_n50_n226# G w_n37_n37# sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.5
+C0 G a_n50_n226# 0.05811f
+C1 a_n50_n226# a_50_n200# 0.05811f
+C2 G w_n37_n37# 0.00248f
+C3 a_50_n200# w_n37_n37# 0.00248f
+C4 G a_50_n200# 0.05992f
+C5 G VSUBS 0.1913f
+C6 a_50_n200# VSUBS 0.1913f
+C7 w_n37_n37# VSUBS 0.01643f
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_DK2W62 D S G w_n814_n150# VSUBS
+X0 S G D w_n814_n150# sky130_fd_pr__pfet_01v8 ad=0.145 pd=1.58 as=0.145 ps=1.58 w=0.5 l=7.2
+C0 S D 0.00244f
+C1 S G 0.04556f
+C2 w_n814_n150# S 0.02339f
+C3 D G 0.04556f
+C4 w_n814_n150# D 0.02339f
+C5 w_n814_n150# G 1.07802f
+C6 S VSUBS 1.01025f
+C7 D VSUBS 1.01025f
+C8 w_n814_n150# VSUBS 1.4652f
+.ends
+
+.subckt ok_M56 G a_100_n200# a_n100_n226# VSUBS
+X0 a_100_n200# a_n100_n226# G VSUBS sky130_fd_pr__nfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=1
+C0 a_100_n200# G 0.03568f
+C1 a_n100_n226# a_100_n200# 0.08438f
+C2 a_n100_n226# G 0.08438f
+C3 G VSUBS 0.22537f
+C4 a_100_n200# VSUBS 0.22537f
+.ends
+
+.subckt ok_M34 G a_50_n100# a_n50_n126# VSUBS
+X0 a_50_n100# a_n50_n126# G VSUBS sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.5
+C0 G a_50_n100# 0.04052f
+C1 a_n50_n126# G 0.03489f
+C2 a_n50_n126# a_50_n100# 0.03489f
+C3 G VSUBS 0.15499f
+C4 a_50_n100# VSUBS 0.15499f
+.ends
+
+.subckt comparator_7t vdd vss vin vref vout
+Xok_M12_0 ok_M34_0/G vdd vdd ok_M34_0/G vss ok_M12
+Xok_M12_1 vout vdd vdd ok_M34_0/G vss ok_M12
+Xsky130_fd_pr__pfet_01v8_DK2W62_0 vdd sky130_fd_pr__pfet_01v8_DK2W62_0/S vss vdd vss
++ sky130_fd_pr__pfet_01v8_DK2W62
+Xok_M56_0 vss sky130_fd_pr__pfet_01v8_DK2W62_0/S sky130_fd_pr__pfet_01v8_DK2W62_0/S
++ vss ok_M56
+Xok_M56_1 vss m1_2444_1640# sky130_fd_pr__pfet_01v8_DK2W62_0/S vss ok_M56
+Xok_M34_0 ok_M34_0/G m1_2444_1640# vin vss ok_M34
+Xok_M34_1 vout m1_2444_1640# vref vss ok_M34
+C0 ok_M34_0/G vref 0.01341f
+C1 vout vdd 0.49813f
+C2 m1_2444_1640# sky130_fd_pr__pfet_01v8_DK2W62_0/S 0.04567f
+C3 ok_M34_0/G m1_2770_1380# 0
+C4 m1_2444_1640# vin 0.05501f
+C5 vout sky130_fd_pr__pfet_01v8_DK2W62_0/S 0
+C6 vout vin 0.00746f
+C7 vdd sky130_fd_pr__pfet_01v8_DK2W62_0/S 0.19294f
+C8 vdd vin 0.53195f
+C9 vin sky130_fd_pr__pfet_01v8_DK2W62_0/S 0.27349f
+C10 vref m1_2444_1640# 0.05773f
+C11 m1_2444_1640# m1_2770_1380# 0.02229f
+C12 vout vref 0.15069f
+C13 ok_M34_0/G m1_2444_1640# 0.02261f
+C14 vdd vref 0.35588f
+C15 vout ok_M34_0/G 0.15862f
+C16 ok_M34_0/G vdd 1.12991f
+C17 vref sky130_fd_pr__pfet_01v8_DK2W62_0/S 0
+C18 vref vin 0.01081f
+C19 m1_2770_1380# sky130_fd_pr__pfet_01v8_DK2W62_0/S 0.0194f
+C20 ok_M34_0/G sky130_fd_pr__pfet_01v8_DK2W62_0/S 0.0543f
+C21 ok_M34_0/G vin 0.20446f
+C22 vout m1_2444_1640# 0.03035f
+C23 vdd m1_2444_1640# 0.05102f
+C24 m1_2770_1380# vss 0.03022f ; **FLOATING
+C25 vout vss -0.08384f
+C26 vref vss 0.30575f
+C27 ok_M34_0/G vss -0.14058f
+C28 vin vss 0.68197f
+C29 m1_2444_1640# vss 0.35652f
+C30 sky130_fd_pr__pfet_01v8_DK2W62_0/S vss 3.08152f
+C31 vdd vss 15.90926f
+.ends
+
