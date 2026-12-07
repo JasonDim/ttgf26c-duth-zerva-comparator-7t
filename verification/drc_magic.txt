@@ -1,0 +1,4 @@
+DRC_TOTAL 2
+No errors found.
+DRC_WHY 
+Magic 8.3.685 gf180mcuD tech (PDK 54435919); result: no DRC errors (DRC_WHY list empty)

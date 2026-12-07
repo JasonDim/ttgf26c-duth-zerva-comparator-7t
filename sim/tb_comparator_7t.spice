@@ -1,0 +1,32 @@
+* Standalone ngspice testbench: GF180 7T comparator (schematic or post-layout)
+* Usage: cd sim && PDK_ROOT=<pdk root> ngspice -b tb_comparator_7t.spice
+*   - DC transfer (vin sweep around vref), threshold, gain, supply current
+*   - transient: +-50 mV around vref, output through 500 ohm (series) into 5 pF
+.include $PDK_ROOT/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib $PDK_ROOT/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+* schematic netlist (comment out and use the PEX wrapper below for post-layout)
+.include ../spice/comparator_7t.spice
+* post-layout alternative:
+* .include ../spice/tt_um_zerva_comparator_7t_pex.spice
+* (ports: clk ena rst_n ua[0..7] ui_in[0..7] uio_in[0..7] VDPWR VGND; ua[0]=vout ua[1]=vref ua[2]=vin)
+Vdd vdd 0 3.3
+Vss vss 0 0
+Vref vref 0 1.65
+Vin vin 0 PULSE(1.6 1.7 5u 10n 10n 80u 160u)
+X1 vin vref vout vdd vss comparator_7t
+Rs vout pad 500
+Cl pad 0 5p
+.control
+op
+print -i(vdd)
+alter @vin[pulse] = [ 1.65 1.65 0 1n 1n 1 2 ]
+dc vin 1.35 1.95 0.0005
+meas dc vth when v(vout)=1.65
+let g = deriv(v(vout))
+meas dc gain max g
+alter @vin[pulse] = [ 1.6 1.7 5u 10n 10n 80u 160u ]
+tran 20n 166u 0 100n
+meas tran tplh TRIG v(vin) VAL=1.65 RISE=1 TARG v(pad) VAL=1.65 RISE=1
+meas tran tphl TRIG v(vin) VAL=1.65 FALL=1 TARG v(pad) VAL=1.65 FALL=1
+.endc
+.end

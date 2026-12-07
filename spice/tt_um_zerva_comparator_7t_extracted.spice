@@ -1,0 +1,14 @@
+* NGSPICE file created from tt_um_zerva_comparator_7t.ext - technology: gf180mcuD
+
+.subckt tt_um_zerva_comparator_7t clk ena rst_n ua[0] ua[1] ua[2] ua[3] ua[4] ua[5]
++ ua[6] ua[7] ui_in[0] ui_in[1] ui_in[2] ui_in[3] ui_in[4] ui_in[5] ui_in[6] ui_in[7]
++ uio_in[0] uio_in[1] uio_in[2] uio_in[3] uio_in[4] uio_in[5] uio_in[6] uio_in[7]
++ VDPWR VGND
+X0 m1_54460_8504# m1_54460_8504# VDPWR VDPWR pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=2u
+X1 VDPWR m1_54460_8504# ua[0] VDPWR pfet_03v3 ad=3.74p pd=19.64u as=1.76p ps=8.88u w=4u l=2u
+X2 m1_53012_5960# ua[1] ua[0] VGND nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=1u
+X3 m1_54460_8504# ua[2] m1_53012_5960# VGND nfet_03v3 ad=1.76p pd=8.88u as=4.4p ps=22.64u w=4u l=1u
+X4 m1_51160_6216# m1_51160_6216# VGND VGND nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=2u
+X5 m1_53012_5960# m1_51160_6216# VGND VGND nfet_03v3 ad=0 pd=0 as=1.76p ps=9.76u w=2u l=2u
+X6 m1_51160_6216# VGND VDPWR VDPWR pfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=20u
+.ends

@@ -1,0 +1,166 @@
+{
+ "powerup": [
+  {
+   "vout_end": 3.25956,
+   "i_end": 3.53091e-06,
+   "kind": "pex",
+   "tr_us": 1,
+   "sign": 1,
+   "corner": "typical",
+   "temp": 27
+  },
+  {
+   "vout_end": 3.25172,
+   "i_end": 2.39816e-06,
+   "kind": "pex",
+   "tr_us": 1,
+   "sign": 1,
+   "corner": "ss",
+   "temp": 125
+  },
+  {
+   "vout_end": 3.2639,
+   "i_end": 5.12166e-06,
+   "kind": "pex",
+   "tr_us": 1,
+   "sign": 1,
+   "corner": "ff",
+   "temp": -40
+  },
+  {
+   "vout_end": 0.727611,
+   "i_end": 3.52747e-06,
+   "kind": "pex",
+   "tr_us": 1,
+   "sign": -1,
+   "corner": "typical",
+   "temp": 27
+  },
+  {
+   "vout_end": 0.733252,
+   "i_end": 2.39594e-06,
+   "kind": "pex",
+   "tr_us": 1,
+   "sign": -1,
+   "corner": "ss",
+   "temp": 125
+  },
+  {
+   "vout_end": 0.752158,
+   "i_end": 5.11665e-06,
+   "kind": "pex",
+   "tr_us": 1,
+   "sign": -1,
+   "corner": "ff",
+   "temp": -40
+  },
+  {
+   "vout_end": 3.25956,
+   "i_end": 3.53097e-06,
+   "kind": "pex",
+   "tr_us": 100,
+   "sign": 1,
+   "corner": "typical",
+   "temp": 27
+  },
+  {
+   "vout_end": 3.25172,
+   "i_end": 2.39816e-06,
+   "kind": "pex",
+   "tr_us": 100,
+   "sign": 1,
+   "corner": "ss",
+   "temp": 125
+  },
+  {
+   "vout_end": 3.2639,
+   "i_end": 5.12184e-06,
+   "kind": "pex",
+   "tr_us": 100,
+   "sign": 1,
+   "corner": "ff",
+   "temp": -40
+  },
+  {
+   "vout_end": 0.727611,
+   "i_end": 3.52748e-06,
+   "kind": "pex",
+   "tr_us": 100,
+   "sign": -1,
+   "corner": "typical",
+   "temp": 27
+  },
+  {
+   "vout_end": 0.733252,
+   "i_end": 2.39593e-06,
+   "kind": "pex",
+   "tr_us": 100,
+   "sign": -1,
+   "corner": "ss",
+   "temp": 125
+  },
+  {
+   "vout_end": 0.752158,
+   "i_end": 5.11672e-06,
+   "kind": "pex",
+   "tr_us": 100,
+   "sign": -1,
+   "corner": "ff",
+   "temp": -40
+  },
+  {
+   "vout_end": 3.25956,
+   "i_end": 3.53097e-06,
+   "kind": "pex",
+   "tr_us": 1000,
+   "sign": 1,
+   "corner": "typical",
+   "temp": 27
+  },
+  {
+   "vout_end": 3.25172,
+   "i_end": 2.39816e-06,
+   "kind": "pex",
+   "tr_us": 1000,
+   "sign": 1,
+   "corner": "ss",
+   "temp": 125
+  },
+  {
+   "vout_end": 3.2639,
+   "i_end": 5.12184e-06,
+   "kind": "pex",
+   "tr_us": 1000,
+   "sign": 1,
+   "corner": "ff",
+   "temp": -40
+  },
+  {
+   "vout_end": 0.727611,
+   "i_end": 3.52748e-06,
+   "kind": "pex",
+   "tr_us": 1000,
+   "sign": -1,
+   "corner": "typical",
+   "temp": 27
+  },
+  {
+   "vout_end": 0.733252,
+   "i_end": 2.39593e-06,
+   "kind": "pex",
+   "tr_us": 1000,
+   "sign": -1,
+   "corner": "ss",
+   "temp": 125
+  },
+  {
+   "vout_end": 0.752158,
+   "i_end": 5.11672e-06,
+   "kind": "pex",
+   "tr_us": 1000,
+   "sign": -1,
+   "corner": "ff",
+   "temp": -40
+  }
+ ]
+}

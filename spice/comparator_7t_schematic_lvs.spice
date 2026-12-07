@@ -1,0 +1,11 @@
+** sch_path: /foss/designs/DUTh_TTGF26c_students/zerva_comparator_7t/gf180_layout/xschem/comparator_7t.sch
+.subckt comparator_7t vin vref vout vdd vss
+*.PININFO vdd:B vss:B vin:I vref:I vout:O
+M1 n1 n1 vdd vdd pfet_03v3 L=2u W=4u nf=1
+M2 vout n1 vdd vdd pfet_03v3 L=2u W=4u nf=1
+M3 n1 vin tail vss nfet_03v3 L=1u W=4u nf=1
+M4 vout vref tail vss nfet_03v3 L=1u W=4u nf=1
+M5 vbias vbias vss vss nfet_03v3 L=2u W=2u nf=1
+M6 tail vbias vss vss nfet_03v3 L=2u W=2u nf=1
+M7 vbias vss vdd vdd pfet_03v3 L=20u W=0.5u nf=1
+.ends

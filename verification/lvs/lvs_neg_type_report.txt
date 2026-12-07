@@ -1,0 +1,138 @@
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+Flattening unmatched subcell comparator_7t in circuit tt_um_zerva_comparator_7t (1)(1 instance)
+
+Cell tt_um_zerva_comparator_7t (0) disconnected node: clk
+Cell tt_um_zerva_comparator_7t (0) disconnected node: ena
+Cell tt_um_zerva_comparator_7t (0) disconnected node: rst_n
+Cell tt_um_zerva_comparator_7t (0) disconnected node: ua[3]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: ua[4]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: ua[5]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: ua[6]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: ua[7]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: ui_in[0]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: ui_in[1]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: ui_in[2]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: ui_in[3]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: ui_in[4]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: ui_in[5]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: ui_in[6]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: ui_in[7]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: uio_in[0]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: uio_in[1]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: uio_in[2]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: uio_in[3]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: uio_in[4]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: uio_in[5]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: uio_in[6]
+Cell tt_um_zerva_comparator_7t (0) disconnected node: uio_in[7]
+Subcircuit summary:
+Circuit 1: tt_um_zerva_comparator_7t       |Circuit 2: tt_um_zerva_comparator_7t       
+-------------------------------------------|-------------------------------------------
+pfet_03v3 (3)                              |pfet_03v3 (2) **Mismatch**                 
+nfet_03v3 (4)                              |nfet_03v3 (5) **Mismatch**                 
+Number of devices: 7                       |Number of devices: 7                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: tt_um_zerva_comparator_7t       |Circuit 2: tt_um_zerva_comparator_7t       
+
+---------------------------------------------------------------------------------------
+Net: VGND                                  |Net: VGND                                  
+  nfet_03v3/4 = 4                          |  nfet_03v3/4 = 4                          
+  nfet_03v3/(1|3) = 2                      |  nfet_03v3/(1|3) = 2                      
+  pfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: VDPWR                                 |Net: VDPWR                                 
+  pfet_03v3/(1|3) = 3                      |  pfet_03v3/(1|3) = 2                      
+  pfet_03v3/4 = 3                          |  pfet_03v3/4 = 2                          
+                                           |  nfet_03v3/(1|3) = 1                      
+                                           |  nfet_03v3/4 = 1                          
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: m1_51160_6216#                        |Net: comparator_7t:1/vbias                 
+  nfet_03v3/(1|3) = 1                      |  nfet_03v3/(1|3) = 2                      
+  nfet_03v3/2 = 2                          |  nfet_03v3/2 = 2                          
+  pfet_03v3/(1|3) = 1                      |                                           
+---------------------------------------------------------------------------------------
+DEVICE mismatches: Class fragments follow (with node fanout counts):
+Circuit 1: tt_um_zerva_comparator_7t       |Circuit 2: tt_um_zerva_comparator_7t       
+
+---------------------------------------------------------------------------------------
+Instance: pfet_03v3:6                      |Instance: comparator_7t:1/nfet_03v3:M7     
+  (1,3) = (6,4)                            |  (1,3) = (6,4)                            
+  2 = 7                                    |  2 = 7                                    
+  4 = 6                                    |  4 = 6                                    
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+
+Subcircuit pins:
+Circuit 1: tt_um_zerva_comparator_7t       |Circuit 2: tt_um_zerva_comparator_7t       
+-------------------------------------------|-------------------------------------------
+VGND                                       |VGND                                       
+ua[2]                                      |ua[2]                                      
+ua[1]                                      |ua[1]                                      
+ua[0]                                      |ua[0]                                      
+VDPWR                                      |VDPWR                                      
+clk                                        |(no matching pin)                          
+ena                                        |(no matching pin)                          
+rst_n                                      |(no matching pin)                          
+ua[3]                                      |(no matching pin)                          
+ua[4]                                      |(no matching pin)                          
+ua[5]                                      |(no matching pin)                          
+ua[6]                                      |(no matching pin)                          
+ua[7]                                      |(no matching pin)                          
+ui_in[0]                                   |(no matching pin)                          
+ui_in[1]                                   |(no matching pin)                          
+ui_in[2]                                   |(no matching pin)                          
+ui_in[3]                                   |(no matching pin)                          
+ui_in[4]                                   |(no matching pin)                          
+ui_in[5]                                   |(no matching pin)                          
+ui_in[6]                                   |(no matching pin)                          
+ui_in[7]                                   |(no matching pin)                          
+uio_in[0]                                  |(no matching pin)                          
+uio_in[1]                                  |(no matching pin)                          
+uio_in[2]                                  |(no matching pin)                          
+uio_in[3]                                  |(no matching pin)                          
+uio_in[4]                                  |(no matching pin)                          
+uio_in[5]                                  |(no matching pin)                          
+uio_in[6]                                  |(no matching pin)                          
+uio_in[7]                                  |(no matching pin)                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes tt_um_zerva_comparator_7t and tt_um_zerva_comparator_7t are equivalent.
+
+Final result: Netlists do not match.
+Port matching may fail to disambiguate symmetries.

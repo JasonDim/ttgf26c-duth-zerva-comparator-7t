@@ -1,0 +1,13 @@
+.subckt comparator_7t vin vref vout vdd vss
+*.PININFO vdd:B vss:B vin:I vref:I vout:O
+XM1 n1 n1 vdd vdd pfet_03v3 L=2u W=4u nf=1
+XM2 vout n1 vdd vdd pfet_03v3 L=2u W=4u nf=1
+XM3 n1 vin tail tail nfet_03v3 L=1u W=4u nf=1
+XM4 vout vref tail vss nfet_03v3 L=1u W=4u nf=1
+XM5 vbias vbias vss vss nfet_03v3 L=2u W=2u nf=1
+XM6 tail vbias vss vss nfet_03v3 L=2u W=2u nf=1
+XM7 vbias vss vdd vdd pfet_03v3 L=20u W=0.5u nf=1
+.ends
+.subckt tt_um_zerva_comparator_7t VDPWR VGND ua[0] ua[1] ua[2]
+x1 ua[2] ua[1] ua[0] VDPWR VGND comparator_7t
+.ends

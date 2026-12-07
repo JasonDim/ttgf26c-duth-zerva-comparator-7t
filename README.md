@@ -1,46 +1,49 @@
+![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg)
 
-  ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg)
+# 7-Transistor CMOS Analog Comparator (GF180MCU)
 
-# 7-Transistor CMOS Analog Comparator (`tt_um_zerva_comparator_7t`)
+A full-custom 7-transistor CMOS analog comparator with internal biasing.
 
-- **Author:** Maria Zerva
-- **Technology / PDK:** SkyWater 130nm (`SKY130A`)
-- **Target Shuttle:** Tiny Tapeout SKY130 (`TTSKY26d`)
-- **Tile Footprint:** `1x2` (`161.000 µm × 225.760 µm`)
-- **Analog Pins Used:** `3` (`ua`: `vout`, `ua`: `vref`, `ua`: `vin`)
-- **Power Supply:** `1.8 V` (`VDPWR` / `VGND`)
-
-
-## Overview
-
-This repository contains the complete design, layout, verification, and documentation files for a **7-transistor CMOS analog comparator** with an **internal self-biasing circuit**, implemented in `SKY130A` for fabrication through Tiny Tapeout.
-
-The circuit comprises an NMOS differential input pair (`M3`, `M4`), an active PMOS current-mirror load (`M1`, `M2`), and an internal biasing network (`M5`, `M6`, `M7`) that generates the bias voltage (`vbias`) on-chip without requiring an external bias pin.
+- **Designer:** Maria Zerva ([@mairazerva](https://github.com/mairazerva)), Democritus University of Thrace
+- **Top module:** `tt_um_zerva_comparator_7t`
+- **Technology:** GF180MCU (`gf180mcuD`), 3.3 V devices `nfet_03v3` / `pfet_03v3`
+- **Shuttle:** Tiny Tapeout TTGF26c (custom analog)
+- **Tiles:** 1x2 analog tile, 3 analog pins
+- **Supply:** `VDPWR` = 3.3 V, `VGND` (no `VAPWR`)
+- **Documentation:** [docs/info.md](docs/info.md)
+- **3D viewer:** https://jasondim.github.io/ttgf26c-duth-zerva-comparator-7t/
+- **Original SKY130 design:** [mairazerva/tt_um_zerva_comparator_7t](https://github.com/mairazerva/tt_um_zerva_comparator_7t) (kept in [sky130_original/](sky130_original/))
 
 ## Pinout
 
-| Tiny Tapeout Pin | Signal Name | Direction | Description |
-| :--- | :--- | :--- | :--- |
-| `VDPWR` | `vdd` | Power | `1.8 V` positive power supply |
-| `VGND` | `vss` | Ground | `0 V` ground reference |
-| `ua[0]` | `vout` | Analog Output | Rail-to-rail comparator output |
-| `ua[1]` | `vref` | Analog Input | Inverting reference voltage input |
-| `ua[2]` | `vin` | Analog Input | Non-inverting comparator input |
+| Pin | Signal | Description |
+|---|---|---|
+| `ua[0]` | `vout` | Comparator output (high when `vin > vref`) |
+| `ua[1]` | `vref` | Reference input |
+| `ua[2]` | `vin` | Signal input |
+| `VDPWR` / `VGND` | | 3.3 V supply / ground |
 
-*(All unused digital output pins `uo_out[7:0]`, `uio_out[7:0]`, and `uio_oe[7:0]` are tied to `VGND` according to Tiny Tapeout analog specifications.)*
+The unused digital outputs (`uo_out`, `uio_out`, `uio_oe`) are tied to `VGND` in the layout. The digital inputs are not used.
 
-## Repository Structure
+## GF180 results (post-layout, TT 27 °C, 3.3 V)
 
-- `info.yaml`: Tiny Tapeout project metadata, tile configuration (`1x2`), and pinout mapping.
-- `src/project.v`: Verilog black-box module stub for Tiny Tapeout chip integration.
-- `gds/tt_um_zerva_comparator_7t.gds`: Final hierarchical GDSII layout file.
-- `lef/tt_um_zerva_comparator_7t.lef`: Abstract LEF file exported with `-pinonly`.
-- `xschem/`: Xschem schematics (`.sch`), symbol (`.sym`), and testbench (`tb_7t_sb.sch`).
-- `mag/`: Hierarchical Magic VLSI layout files (`tt_um_zerva_comparator_7t.mag`, `comparator_7t.mag`, and device/pair subcells).
-- `spice/`: Extracted layout and post-layout parasitic (PEX) SPICE netlists (`comparator_7t_layout.spice`, `comparator_7t_pex.spice`).
-- `verification/`: DRC (`0 errors`) and Netgen LVS (`Circuits match uniquely`) reports (`drc_report.txt`, `lvs_report.txt`).
-- `docs/info.md`: Project datasheet and hardware testing instructions.
-- `docs/tt_um_zerva_comparator_7t.pdf`: Full technical report (PDF).
-/info.md).
-- For general Tiny Tapeout analog specifications, see [tinytapeout.com](https://tinytapeout.com/).
+3.53 µA / 11.6 µW · gain 328 V/V · offset −2.2 mV systematic, σ ≈ 3.9 mV mismatch · input range 0.4 to 2.3 V over corners ·
+VOL ≈ 0.5 V at mid-rail (not rail-to-rail) · delay 5.2 / 10.0 µs into 5 pF at 50 mV overdrive · 45/45 PVT points functional.
+Details are in [docs/info.md](docs/info.md) and [verification/VERIFICATION.md](verification/VERIFICATION.md).
 
+## Repository structure
+
+| Path | Content |
+|---|---|
+| `info.yaml`, `src/project.v` | Tiny Tapeout metadata and Verilog interface stub |
+| `gds/`, `lef/` | Final GDS and LEF (`custom_gds` flow) |
+| `mag/` | Editable Magic layout (`tt_um_zerva_comparator_7t.mag` and device cells) and the generator script `build_layout.tcl` / `build.sh` |
+| `xschem/` | GF180 schematic `comparator_7t.sch` and symbol `comparator_7t.sym` |
+| `spice/` | Schematic (LVS) netlist, extracted layout netlist, PEX netlist |
+| `sim/` | ngspice characterisation scripts (pre- and post-layout, PVT, Monte Carlo); set `PDK_ROOT` |
+| `verification/` | DRC, LVS (including negative controls), PEX, official precheck and simulation results |
+| `sky130_original/` | Original SKY130A design (Xschem, Magic, GDS/LEF, SPICE, report) |
+
+## Licence
+
+Apache License 2.0 (see `LICENSE`).
