@@ -28,7 +28,7 @@ The unused digital outputs (`uo_out`, `uio_out`, `uio_oe`) are tied to `VGND` in
 ## GF180 results (post-layout, TT 27 °C, 3.3 V)
 
 3.53 µA / 11.6 µW · gain 328 V/V · offset −2.2 mV systematic, σ ≈ 3.9 mV mismatch · input range 0.4 to 2.3 V over corners ·
-VOL ≈ 0.5 V at mid-rail (not rail-to-rail) · delay 5.2 / 10.0 µs into 5 pF at 50 mV overdrive · 45/45 PVT points functional.
+VOL ≈ 0.5 V at mid-rail (not rail-to-rail) · delay 5.2 / 10.0 µs at 50 mV overdrive into an assumed 500 Ω + 5 pF load (no official GF180 pad spec) · 45/45 PVT points functional.
 Details are in [docs/info.md](docs/info.md) and [verification/VERIFICATION.md](verification/VERIFICATION.md).
 
 ## Repository structure

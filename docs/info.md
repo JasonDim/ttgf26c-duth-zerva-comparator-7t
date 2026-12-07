@@ -30,11 +30,20 @@ Simulated GF180 performance (post-layout, extracted from the final GDS; TT corne
 | Input common-mode range | 0.3 to 2.7 V (typical); **0.4 to 2.3 V guaranteed** over the simulated corners |
 | Output high (VOH) | ≈ VDD |
 | Output low (VOL) | **not rail-to-rail**: ≈0 V for VREF below 1 V, 0.51 V at VREF 1.65 V, about 0.73 V with 50 mV overdrive; rises with VREF (1.26 V at 2.6 V) |
-| Delay, 50 mV overdrive, 5 pF load | 5.2 µs (rising) / 10.0 µs (falling); worst corner (SS, 125 °C, 3.0 V) 10.5 / 19.3 µs |
+| Delay, 50 mV overdrive, 500 Ω series + 5 pF (assumed load) | 5.2 µs (rising) / 10.0 µs (falling); worst corner (SS, 125 °C, 3.0 V) 10.5 / 19.3 µs |
 | Delay vs. load | about 1 µs/pF rising and 2 µs/pF falling. A series resistance of 0 to 2 kΩ changes the delay by less than 0.1 µs |
 
 The output is a weak analog node with about 1.8 µA per branch, so the switching speed is set by the external capacitance on
 `ua[0]`, including pad, board and probe.
+
+**Load assumptions:** the GF180 analog switch and pad characteristics for this shuttle are not published. The loads above
+(series resistance of 0 to 2 kΩ, capacitance of 1 to 50 pF to ground) are **assumed** values for simulation, not official interface specifications.
+
+**Limitations:**
+- The output is not rail-to-rail. VOL follows the reference: about 0.5 V at VREF 1.65 V, rising with VREF.
+- Propagation delay is in the µs range and scales with the load capacitance (about 1 µs/pF rising, 2 µs/pF falling).
+- The bias has no reference, so the supply current varies from 1.9 to 6.2 µA over process, temperature and supply, and the speed varies with it.
+- Keep both inputs within 0.4 to 2.3 V (guaranteed over the simulated corners; 0.3 to 2.7 V typical).
 
 ## How to test
 
